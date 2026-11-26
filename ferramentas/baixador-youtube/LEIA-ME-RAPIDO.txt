@@ -1,0 +1,5 @@
+1) Instale o Python (python.org/downloads) - no Windows marque "Add python.exe to PATH". So uma vez.
+2) Windows: de dois cliques em ABRIR-NO-WINDOWS.bat
+   Mac: clique com o botao direito em ABRIR-NO-MAC.command > Abrir
+3) A tela abre sozinha no navegador. Cole o link, escolha o trecho e baixe.
+Deixe a janela preta aberta enquanto usa. Feche-a para sair.

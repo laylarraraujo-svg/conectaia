@@ -7,10 +7,12 @@ Uso:  python3 app.py   ->  abre http://localhost:8765
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
 import uuid
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlparse
@@ -28,6 +30,12 @@ def ytdlp(*args):
     browser = os.environ.get("YT_COOKIES_BROWSER")  # ex.: chrome, firefox, edge
     if browser:
         extra = ["--cookies-from-browser", browser]
+    if not shutil.which("ffmpeg"):  # sem ffmpeg instalado: usa o que vem no pacote imageio-ffmpeg
+        try:
+            import imageio_ffmpeg
+            extra += ["--ffmpeg-location", imageio_ffmpeg.get_ffmpeg_exe()]
+        except ImportError:
+            pass
     return [sys.executable, "-m", "yt_dlp", "--no-playlist", "--no-warnings", *extra, *args]
 
 
@@ -151,5 +159,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"Baixador de trechos rodando em http://localhost:{PORT}  (Ctrl+C para sair)")
+    print(f"Baixador de trechos rodando em http://localhost:{PORT}  (feche esta janela para sair)")
+    threading.Timer(1, lambda: webbrowser.open(f"http://localhost:{PORT}")).start()
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
