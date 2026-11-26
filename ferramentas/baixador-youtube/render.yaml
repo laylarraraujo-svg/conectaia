@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: baixador-youtube
+    runtime: docker
+    plan: starter
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: APP_PASSWORD
+        sync: false   # você digita a senha no painel da Render

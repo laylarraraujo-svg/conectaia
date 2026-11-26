@@ -4,8 +4,11 @@
 Servidor local (só biblioteca padrão + yt-dlp + ffmpeg).
 Uso:  python3 app.py   ->  abre http://localhost:8765
 """
+import base64
+import hmac
 import json
 import os
+import time
 import re
 import shutil
 import subprocess
@@ -20,7 +23,10 @@ from urllib.parse import parse_qs, quote, urlparse
 BASE = Path(__file__).parent
 DOWNLOADS = BASE / "downloads"
 DOWNLOADS.mkdir(exist_ok=True)
-PORT = 8765
+ONLINE = "PORT" in os.environ  # hospedagens definem PORT; no computador fica 8765
+PORT = int(os.environ.get("PORT", 8765))
+PASSWORD = os.environ.get("APP_PASSWORD", "")  # se definida, pede senha (usuario: qualquer um)
+MAX_AGE = 3600  # apaga arquivos baixados depois de 1 hora
 YT_RE = re.compile(r"^https?://(www\.|m\.|music\.)?(youtube\.com|youtu\.be)/", re.I)
 JOBS: dict[str, dict] = {}
 
@@ -88,9 +94,33 @@ def run_job(job_id: str, url: str, start: float, end: float, kind: str, quality:
         job.update(status="error", error=str(e))
 
 
+def cleanup_loop():
+    while True:
+        time.sleep(300)
+        for d in DOWNLOADS.iterdir():
+            if d.is_dir() and time.time() - d.stat().st_mtime > MAX_AGE:
+                shutil.rmtree(d, ignore_errors=True)
+                JOBS.pop(d.name, None)
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def authorized(self) -> bool:
+        if not PASSWORD:
+            return True
+        try:
+            given = base64.b64decode(self.headers.get("Authorization", "")[6:]).decode().partition(":")[2]
+        except Exception:  # noqa: BLE001
+            given = ""
+        if hmac.compare_digest(given, PASSWORD):
+            return True
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="Baixador"')
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return False
 
     def send_json(self, obj, code=200):
         body = json.dumps(obj).encode()
@@ -101,6 +131,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if not self.authorized():
+            return
         u = urlparse(self.path)
         q = parse_qs(u.query)
         if u.path == "/":
@@ -138,6 +170,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
+        if not self.authorized():
+            return
         if self.path != "/api/download":
             return self.send_error(404)
         data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
@@ -159,6 +193,9 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    host = "0.0.0.0" if ONLINE else "127.0.0.1"
     print(f"Baixador de trechos rodando em http://localhost:{PORT}  (feche esta janela para sair)")
-    threading.Timer(1, lambda: webbrowser.open(f"http://localhost:{PORT}")).start()
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    threading.Thread(target=cleanup_loop, daemon=True).start()
+    if not ONLINE:
+        threading.Timer(1, lambda: webbrowser.open(f"http://localhost:{PORT}")).start()
+    ThreadingHTTPServer((host, PORT), Handler).serve_forever()
