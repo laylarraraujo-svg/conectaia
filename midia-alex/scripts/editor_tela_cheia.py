@@ -170,9 +170,9 @@ if __name__ == "__main__":
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", af2, "-map", "[o]", "-ar", "48000", "-ac", "2", WD + "voice.wav"], check=True)
     aud = WD + "voice.wav"
     if os.path.exists(A + "music.mp3"):
-        mix = ("[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:%.2f,asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-3:LRA=7,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=2.5[mu];"
-               "[0:a]asplit=2[vm][vs];[mu][vs]sidechaincompress=threshold=0.02:ratio=3:attack=15:release=500[du];[vm][du]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]") % (TOT, TOT - 2.5)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "voice.wav", "-stream_loop", "-1", "-i", A + "music.mp3", "-filter_complex", mix, "-map", "[a]", "-ar", "48000", WD + "final.wav"], check=True); aud = WD + "final.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", A + "music.mp3", "-af", "aresample=48000,aformat=channel_layouts=stereo,atrim=0:%.2f,asetpts=PTS-STARTPTS,loudnorm=I=-24:TP=-3:LRA=7,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=2.5" % (TOT, TOT - 2.5), "-ar", "48000", WD + "mu.wav"], check=True)
+        mix = "[0:a]asplit=2[vm][vs];[1:a][vs]sidechaincompress=threshold=0.02:ratio=3:attack=15:release=500[du];[vm][du]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "voice.wav", "-i", WD + "mu.wav", "-filter_complex", mix, "-map", "[a]", "-ar", "48000", WD + "final.wav"], check=True); aud = WD + "final.wav"
     N = int(TALK * FPS)
     def jobs():
         p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", WD + "v.mp4", "-frames:v", str(N), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); i = 0; n = W * H * 3
