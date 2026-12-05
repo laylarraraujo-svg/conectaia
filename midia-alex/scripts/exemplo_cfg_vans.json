@@ -1,0 +1,99 @@
+{
+ "name": "T3",
+ "src": "s1.mp4",
+ "words": "/tmp/claude-0/w/w3.json",
+ "t0": 221.9,
+ "t1": 285.4,
+ "cx": 0.55,
+ "border": [
+  14,
+  150,
+  70
+ ],
+ "title": [
+  {
+   "lines": [
+    "PREFEITO RODRIGO"
+   ],
+   "size": 52,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "NÃO PAGOU O",
+    "TRANSPORTE"
+   ],
+   "size": 82,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "DAS VANS ESCOLARES"
+   ],
+   "size": 50,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "vans escolares",
+   "VANS ESCOLARES"
+  ],
+  [
+   "pagamento de agosto",
+   "SÓ PAGOU AGOSTO"
+  ],
+  [
+   "setembro",
+   "SETEMBRO, OUTUBRO E NOVEMBRO"
+  ],
+  [
+   "três meses",
+   "3 MESES ATRASADOS"
+  ],
+  [
+   "levando as crianças",
+   "LEVANDO AS CRIANÇAS"
+  ],
+  [
+   "assumiram esse custo",
+   "BANCARAM DO PRÓPRIO BOLSO"
+  ],
+  [
+   "não trouxeram dano",
+   "AS CRIANÇAS NÃO FICARAM SEM ESCOLA"
+  ],
+  [
+   "o dano está com os motoristas",
+   "O DANO É DOS MOTORISTAS"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao40_03_vans_54s.mp4"
+}
