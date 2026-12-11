@@ -1,0 +1,325 @@
+{
+ "name": "S42",
+ "src": "s42.mp4",
+ "words": "/tmp/claude-0/w/w42.json",
+ "t0": 0.5,
+ "t1": 161.8,
+ "cx": 0.5,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "speed": 1.25,
+ "drop": [
+  [
+   146.0,
+   147.65
+  ],
+  [
+   148.9,
+   150.7
+  ]
+ ],
+ "fix": {
+  "Mojiguassu?": "Mogi Guaçu?",
+  "Mojiguassu.": "Mogi Guaçu."
+ },
+ "ypos": [
+  585,
+  672,
+  1000,
+  1800
+ ],
+ "split": {
+  "top_h": 880,
+  "img": "diario_conam.jpg",
+  "box": [
+   40,
+   1200,
+   1000,
+   560
+  ],
+  "keys": [
+   [
+    0,
+    [
+     324,
+     391,
+     0.715
+    ]
+   ],
+   [
+    7.4,
+    [
+     324,
+     70,
+     1.5
+    ]
+   ],
+   [
+    11.5,
+    [
+     200,
+     590,
+     1.42
+    ]
+   ],
+   [
+    15.2,
+    [
+     165,
+     436,
+     2.9
+    ]
+   ],
+   [
+    21.0,
+    [
+     165,
+     530,
+     2.9
+    ]
+   ],
+   [
+    29.5,
+    [
+     200,
+     590,
+     1.42
+    ]
+   ],
+   [
+    48.5,
+    [
+     324,
+     391,
+     0.715
+    ]
+   ],
+   [
+    58.0,
+    [
+     200,
+     590,
+     1.42
+    ]
+   ],
+   [
+    100.7,
+    [
+     324,
+     391,
+     0.715
+    ]
+   ],
+   [
+    109.6,
+    [
+     200,
+     590,
+     1.42
+    ]
+   ],
+   [
+    121.9,
+    [
+     165,
+     634,
+     2.9
+    ]
+   ],
+   [
+    128.8,
+    [
+     324,
+     70,
+     1.5
+    ]
+   ],
+   [
+    129.6,
+    [
+     165,
+     436,
+     2.9
+    ]
+   ],
+   [
+    131.0,
+    [
+     165,
+     530,
+     2.9
+    ]
+   ],
+   [
+    133.6,
+    [
+     200,
+     590,
+     1.42
+    ]
+   ],
+   [
+    151.5,
+    [
+     324,
+     391,
+     0.715
+    ]
+   ]
+  ],
+  "stamps": [
+   [
+    32.3,
+    2.0,
+    "COMPROVADO"
+   ],
+   [
+    122.0,
+    3.2,
+    "R$ 540 MIL"
+   ],
+   [
+    138.4,
+    2.2,
+    "NÃO É GESTOR"
+   ]
+  ]
+ },
+ "title": [
+  {
+   "lines": [
+    "INADMISSÍVEL"
+   ],
+   "size": 86,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  },
+  {
+   "lines": [
+    "POR QUE RODRIGO FALSETTI PAGARÁ",
+    "540 MIL POR GESTÃO FINANCEIRA?"
+   ],
+   "size": 42,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "ELE NÃO FAZ E VOCÊ PAGA"
+   ],
+   "size": 48,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "notícia péssima",
+   "NOTÍCIA PÉSSIMA"
+  ],
+  [
+   "dinheiro público",
+   "É DINHEIRO PÚBLICO"
+  ],
+  [
+   "conam",
+   "CONAM CONSULTORIA"
+  ],
+  [
+   "gestão financeira",
+   "GESTÃO FINANCEIRA"
+  ],
+  [
+   "não sabe fazer gestão",
+   "NÃO SABE FAZER GESTÃO"
+  ],
+  [
+   "se perdeu",
+   "ELE SE PERDEU"
+  ],
+  [
+   "mascarado",
+   "PROBLEMAS MASCARADOS"
+  ],
+  [
+   "cheia de buracos",
+   "CIDADE CHEIA DE BURACOS"
+  ],
+  [
+   "falta de repasse",
+   "FALTA DE REPASSE"
+  ],
+  [
+   "meses atrasados",
+   "3, 4 MESES ATRASADOS"
+  ],
+  [
+   "gastaram demais",
+   "\"GASTARAM DEMAIS\""
+  ],
+  [
+   "caneta na mão",
+   "A CANETA É DELE"
+  ],
+  [
+   "contar tudo",
+   "AQUI EU CONTO TUDO"
+  ],
+  [
+   "2028",
+   "ELEIÇÃO 2028"
+  ],
+  [
+   "figurinha",
+   "TROCA A FIGURINHA"
+  ],
+  [
+   "publicou hoje",
+   "PUBLICADO HOJE"
+  ],
+  [
+   "não está fazendo",
+   "E NÃO FAZ"
+  ],
+  [
+   "arrebentou",
+   "ARREBENTOU COM A CIDADE"
+  ],
+  [
+   "pior que esse ano",
+   "2027 VAI SER PIOR"
+  ],
+  [
+   "patifaria",
+   "CHEGA DE PATIFARIA"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/alex_conam_540mil.mp4"
+}

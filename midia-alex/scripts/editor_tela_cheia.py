@@ -91,7 +91,7 @@ def endcard():
     d.text((x, 1340), a, font=f1, fill=WHITE); d.text((x + d.textlength(a, font=f1), 1340), b, font=f1, fill=YEL)
     d.text((W / 2, 1460), "CONTE COMIGO E", font=f2, fill=WHITE, anchor="mm"); d.text((W / 2, 1522), "EU CONTO COM VOCÊ", font=f2, fill=WHITE, anchor="mm")
     return o
-CFG = json.load(open(sys.argv[1])); SP = CFG.get("speed", 1.2); BORDER = tuple(CFG["border"])
+CFG = json.load(open(sys.argv[1])); SPLIT = CFG.get("split"); SP = CFG.get("speed", 1.2); BORDER = tuple(CFG["border"])
 YC, YH, YT, YP = CFG.get("ypos", [1090, 1170, 1520, 1748])
 ws = [w for w in json.load(open(CFG["words"])) if CFG["t0"] <= w[0] and w[1] <= CFG["t1"]]
 for a_, b_ in CFG.get("drop", []): ws = [w for w in ws if not (a_ <= w[0] < b_)]
@@ -125,6 +125,15 @@ for ph, txt in CFG["hl"]:
     for i in range(len(nw) - len(tk) + 1):
         if nw[i:i + len(tk)] == tk: HLS.append([txt, to_out(ws[i][0]) - 0.05, to_out(ws[i + len(tk) - 1][1]) + 1.1]); break
     else: print("NÃO ACHEI", ph)
+def to_out_near(t):
+    best = None
+    for (a, b), st in zip(segs, starts):
+        if t < a: return st / SP
+        if t <= b: return (st + t - a) / SP
+    return TALK
+if SPLIT:
+    SPLIT["_keys"] = [[to_out_near(k[0]), k[1]] for k in SPLIT["keys"]]
+    SPLIT["_stamps"] = [[to_out_near(a), d, x] for a, d, x in SPLIT.get("stamps", [])]
 HLS.sort(key=lambda h: h[1])
 for i in range(len(HLS) - 1): HLS[i][2] = min(HLS[i][2], HLS[i + 1][1] - 0.05)
 HLS = [h for h in HLS if h[2] - h[1] > 0.6]
@@ -132,9 +141,43 @@ _c = {}
 def get(k, fn):
     if k not in _c: _c[k] = fn()
     return _c[k]
+RED = (214, 30, 30)
+def cam_at(t):
+    ks = SPLIT["_keys"]
+    if t <= ks[0][0]: return ks[0][1]
+    for (ta, ca), (tb, cb) in zip(ks, ks[1:]):
+        if t < tb:
+            p = clamp((t - tb + 0.7) / 0.7); p = p * p * (3 - 2 * p)
+            return [ca[i] + (cb[i] - ca[i]) * p for i in range(3)]
+    return ks[-1][1]
+def stamp(txt, sz=110):
+    f = font(ANTON, sz)
+    while f.getlength(txt) > 820: sz -= 4; f = font(ANTON, sz)
+    w = int(f.getlength(txt)) + 80; h = int(sz * 1.35) + 30
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 4, w - 5, h - 5], 14, fill=(255, 255, 255, 235), outline=RED + (255,), width=9)
+    d.text((w / 2, h / 2 + 2), txt, font=f, fill=RED, anchor="mm")
+    return shadow(im.rotate(-6, expand=True, resample=Image.BICUBIC), 10, 8, 0.6)
+def panel(base, t):
+    PX, PY, PW, PH = SPLIT["box"]
+    img = get("img", lambda: Image.open(A + SPLIT["img"]).convert("RGB"))
+    cx, cy, sc = cam_at(t); sc *= 1 + 0.012 * (t % 8)
+    view = img.transform((PW, PH), Image.AFFINE, (1 / sc, 0, cx - PW / (2 * sc), 0, 1 / sc, cy - PH / (2 * sc)), resample=Image.BICUBIC, fillcolor=(12, 20, 48))
+    view = ImageEnhance.Sharpness(view).enhance(1.5).convert("RGBA")
+    m = Image.new("L", (PW, PH), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, PW - 1, PH - 1], 22, fill=255); view.putalpha(m)
+    fr = Image.new("RGBA", (PW + 12, PH + 12), (0, 0, 0, 0)); ImageDraw.Draw(fr).rounded_rectangle([0, 0, PW + 11, PH + 11], 26, fill=(255, 255, 255, 255))
+    fr.alpha_composite(view, (6, 6)); paste(base, shadow(fr, 12, 8, 0.6), PX - 36, PY - 30)
+    for t0, du, txt in SPLIT["_stamps"]:
+        p = (t - t0)
+        if 0 <= p <= du:
+            st = get(("s", txt), lambda: stamp(txt)); k = 1 + 0.9 * (1 - ease_out(clamp(p / 0.22))); a = clamp(p / 0.12) * (1 - clamp((p - du + 0.25) / 0.25))
+            im = st.resize((int(st.size[0] * k), int(st.size[1] * k)), Image.LANCZOS)
+            if a < 1: im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+            paste(base, im, PX + PW // 2 - im.size[0] // 2, PY + PH // 2 - im.size[1] // 2)
 def frame(args):
     i, raw = args; t = i / FPS
     base = cinema(Image.frombytes("RGB", (W, H), raw)).convert("RGBA")
+    if SPLIT: panel(base, t)
     base.alpha_composite(logo(), (-14, -12))
     for txt, t0, t1 in HLS:
         pin = ease_out(clamp((t - t0) / 0.28)); pout = clamp((t - t1) / 0.22)
@@ -154,7 +197,9 @@ if __name__ == "__main__":
     print("fala %.1f s, caps %d, hls %d" % (TALK, len(caps), len(HLS)))
     if os.environ.get("DRY"): sys.exit()
     WD = A + CFG["name"] + "/"; os.makedirs(WD, exist_ok=True)
-    cw = int(1080 * 1080 / 1920) // 2 * 2; x0 = int(min(max(0, CFG["cx"] * 1920 - cw / 2), 1920 - cw))
+    SW, SH = [int(v) for v in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", A + CFG["src"]], capture_output=True, text=True).stdout.strip().split(",")[:2]]
+    TOPH = SPLIT["top_h"] if SPLIT else 1920
+    cw = int(SH * 1080 / TOPH) // 2 * 2; x0 = int(min(max(0, CFG["cx"] * SW - cw / 2), SW - cw))
     vf = ";".join("[0:v]trim=%.3f:%.3f,setpts=PTS-STARTPTS[v%d]" % (a, b, i) for i, (a, b) in enumerate(segs))
     vf += ";" + "".join("[v%d]" % i for i in range(len(segs))) + "concat=n=%d:v=1:a=0,setpts=PTS/%.2f,fps=30,crop=%d:1080:%d:0,scale=1080:1920:flags=lanczos[o]" % (len(segs), SP, cw, x0)
     AF = "highpass=f=80,afftdn=nf=-28,equalizer=f=3000:t=q:w=1.2:g=2.5,acompressor=threshold=-24dB:ratio=3:attack=8:release=120:makeup=4"
@@ -168,7 +213,7 @@ if __name__ == "__main__":
     vf2 = ";".join("[0:v]trim=%.3f:%.3f,setpts=PTS-STARTPTS[v%d]" % (a - off, b - off, i) for i, (a, b) in enumerate(segs)) + ";" + "".join("[v%d]" % i for i in range(len(segs))) + "concat=n=%d:v=1:a=0,setpts=PTS/%.2f,fps=30,crop=%d:1080:%d:0,scale=1080:1920:flags=lanczos[o]" % (len(segs), SP, cw, x0)
     af2 = ";".join("[0:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.012[a%d]" % (a - off, b - off, b - a - 0.012, i) for i, (a, b) in enumerate(segs)) + ";" + "".join("[a%d]" % i for i in range(len(segs))) + "concat=n=%d:v=0:a=1,%s,loudnorm=I=-14:TP=-1.5:LRA=7,atempo=%.2f,apad=whole_dur=%.2f[o]" % (len(segs), AF, SP, TOT)
     sel = "+".join("between(t,%.3f,%.3f)" % (a - off, b - off - 0.001) for a, b in segs)
-    vf2 = "[0:v]fps=30,select='%s',setpts=N/30/TB,setpts=PTS/%.2f,fps=30,crop=%d:1080:%d:0,scale=1080:1920:flags=lanczos[o]" % (sel, SP, cw, x0)
+    vf2 = "[0:v]fps=30,select='%s',setpts=N/30/TB,setpts=PTS/%.2f,fps=30,crop=%d:%d:%d:0,scale=1080:%d:flags=lanczos,pad=1080:1920:0:0:0x0C1430[o]" % (sel, SP, cw, SH, x0, TOPH)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", vf2, "-map", "[o]", "-c:v", "libx264", "-crf", "16", WD + "v.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", af2, "-map", "[o]", "-ar", "48000", "-ac", "2", WD + "voice.wav"], check=True)
     aud = WD + "voice.wav"
