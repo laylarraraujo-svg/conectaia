@@ -1,0 +1,124 @@
+{
+ "src": "s41_36.mp4",
+ "words": "/tmp/claude-0/w/w41_36.json",
+ "t0": 519.8,
+ "t1": 576.5,
+ "cx": 0.56,
+ "border": [
+  11,
+  125,
+  59
+ ],
+ "drop": [
+  [
+   520.3,
+   523.6
+  ]
+ ],
+ "fix": {
+  "Mojiguassu": "Mogi Guaçu",
+  "Mojiguassu,": "Mogi Guaçu,",
+  "Mojiguassu.": "Mogi Guaçu.",
+  "KM": "km"
+ },
+ "title": [
+  {
+   "lines": [
+    "LAR DE MARIA FECHA AS PORTAS"
+   ],
+   "size": 46,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "CRIANÇAS SEM",
+    "ATENDIMENTO"
+   ],
+   "size": 80,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "PREFEITO RODRIGO SE PERDEU"
+   ],
+   "size": 46,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "triste notícia",
+   "TRISTE NOTÍCIA"
+  ],
+  [
+   "lar de maria",
+   "LAR DE MARIA FECHOU"
+  ],
+  [
+   "trabalho essencial",
+   "TRABALHO ESSENCIAL"
+  ],
+  [
+   "a carta",
+   "A CARTA"
+  ],
+  [
+   "dia 11",
+   "DIA 11"
+  ],
+  [
+   "cuidados das crianças",
+   "CUIDADO COM AS CRIANÇAS"
+  ],
+  [
+   "qual o motivo",
+   "QUAL O MOTIVO?"
+  ],
+  [
+   "falta de repasse",
+   "FALTA DE REPASSE"
+  ],
+  [
+   "outras entidades",
+   "OUTRAS ENTIDADES"
+  ],
+  [
+   "aviso prévio",
+   "AVISO PRÉVIO"
+  ],
+  [
+   "se perdeu",
+   "O PREFEITO SE PERDEU"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t4_lar_de_maria.mp4",
+ "name": "S41T4",
+ "speed": 1.25
+}

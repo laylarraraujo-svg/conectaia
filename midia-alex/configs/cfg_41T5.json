@@ -1,0 +1,143 @@
+{
+ "src": "s41_02.mp4",
+ "words": "/tmp/claude-0/w/w41_02.json",
+ "t0": 78.8,
+ "t1": 233.0,
+ "cx": 0.46,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "drop": [
+  [
+   98.1,
+   98.65
+  ],
+  [
+   114.35,
+   118.05
+  ]
+ ],
+ "fix": {
+  "Mojiguassu": "Mogi Guaçu",
+  "Mojiguassu,": "Mogi Guaçu,",
+  "Mojiguassu.": "Mogi Guaçu.",
+  "atraso,": "atraso.",
+  "lar": "Lar",
+  "Chaco": "Chácara",
+  "interpetem": "interpretem"
+ },
+ "title": [
+  {
+   "lines": [
+    "VOTEI CONTRA"
+   ],
+   "size": 56,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  },
+  {
+   "lines": [
+    "PROJETO PARA",
+    "MASSAGEAR EGO"
+   ],
+   "size": 80,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "ENQUANTO A CIDADE SOFRE"
+   ],
+   "size": 48,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "votei contra",
+   "VOTEI CONTRA"
+  ],
+  [
+   "tantas dificuldades",
+   "TANTAS DIFICULDADES"
+  ],
+  [
+   "meses de atraso",
+   "3 A 4 MESES DE ATRASO"
+  ],
+  [
+   "crianças até os idosos",
+   "DAS CRIANÇAS AOS IDOSOS"
+  ],
+  [
+   "está fechando",
+   "LAR DE MARIA FECHANDO"
+  ],
+  [
+   "massagear ego",
+   "MASSAGEAR EGO"
+  ],
+  [
+   "fotos",
+   "FOTOS NA PAREDE"
+  ],
+  [
+   "30 dias",
+   "30 DIAS = FOTO NO MURAL"
+  ],
+  [
+   "projeto irrelevante",
+   "PROJETO IRRELEVANTE"
+  ],
+  [
+   "uma consulta",
+   "FALTA CONSULTA"
+  ],
+  [
+   "fila de espera",
+   "FILA DE ESPERA"
+  ],
+  [
+   "uma cirurgia",
+   "ANOS POR UMA CIRURGIA"
+  ],
+  [
+   "cobrar resultados",
+   "COBRAR RESULTADOS"
+  ],
+  [
+   "papel do legislativo",
+   "PAPEL DO LEGISLATIVO"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t5_votei_contra.mp4",
+ "name": "S41T5",
+ "speed": 1.25
+}

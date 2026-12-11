@@ -1,0 +1,134 @@
+{
+ "src": "s41_36.mp4",
+ "words": "/tmp/claude-0/w/w41_36.json",
+ "t0": 221.5,
+ "t1": 379.2,
+ "cx": 0.56,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "drop": [
+  [
+   312.0,
+   312.75
+  ],
+  [
+   341.6,
+   343.85
+  ]
+ ],
+ "fix": {
+  "vice": "vice-presidente,",
+  "-presidente,": ""
+ },
+ "title": [
+  {
+   "lines": [
+    "ALEX TAILÂNDIA RESPONDE"
+   ],
+   "size": 50,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "QUAL PROJETO",
+    "É IRRELEVANTE?"
+   ],
+   "size": 78,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  },
+  {
+   "lines": [
+    "QUEM SEGURA AS PAUTAS?"
+   ],
+   "size": 50,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "adriano batatinha",
+   "VEREADOR ADRIANO BATATINHA"
+  ],
+  [
+   "projetos irrelevantes",
+   "\"PROJETOS IRRELEVANTES\""
+  ],
+  [
+   "fale um dos meus projetos",
+   "FALE QUAL É!"
+  ],
+  [
+   "incoerente",
+   "INCOERENTE"
+  ],
+  [
+   "não precisa votar",
+   "NÃO PRECISA VOTAR"
+  ],
+  [
+   "massagem de ego",
+   "MASSAGEM DE EGO"
+  ],
+  [
+   "não vai ficar num quadro",
+   "HISTÓRIA NÃO FICA NUM QUADRO"
+  ],
+  [
+   "dia a dia",
+   "É NO DIA A DIA"
+  ],
+  [
+   "segurando as pautas",
+   "SEGURANDO AS PAUTAS?"
+  ],
+  [
+   "guilherme não faz",
+   "POR QUE NÃO FAZ O MESMO?"
+  ],
+  [
+   "sendo seguradas",
+   "PROJETOS SEGURADOS"
+  ],
+  [
+   "atrapalhar o andamento",
+   "ATRAPALHA A CIDADE"
+  ],
+  [
+   "não pode acontecer",
+   "NÃO PODE ACONTECER"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t6_responde_batatinha.mp4",
+ "name": "S41T6",
+ "speed": 1.25
+}

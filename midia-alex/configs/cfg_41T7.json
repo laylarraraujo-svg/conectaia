@@ -1,0 +1,133 @@
+{
+ "src": "s41_01.mp4",
+ "words": "/tmp/claude-0/w/w41_01.json",
+ "t0": 24.2,
+ "t1": 132.2,
+ "cx": 0.43,
+ "border": [
+  11,
+  125,
+  59
+ ],
+ "drop": [
+  [
+   59.2,
+   60.45
+  ],
+  [
+   120.4,
+   121.42
+  ]
+ ],
+ "fix": {
+  "Mojiguassu": "Mogi Guaçu",
+  "Mojiguassu,": "Mogi Guaçu,",
+  "Mojiguassu.": "Mogi Guaçu.",
+  "Os": "aos",
+  "profissionais...": "profissionais"
+ },
+ "title": [
+  {
+   "lines": [
+    "PROJETO APROVADO"
+   ],
+   "size": 54,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "OPORTUNIDADE",
+    "PARA O MEI"
+   ],
+   "size": 82,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "TRABALHO PARA QUEM É DA CIDADE"
+   ],
+   "size": 42,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "projeto 180",
+   "PROJETO 180/2026"
+  ],
+  [
+   "zeladoria urbana",
+   "ZELADORIA URBANA"
+  ],
+  [
+   "mecanizadas e robóticas",
+   "TECNOLOGIA E ROBÓTICA"
+  ],
+  [
+   "pequenos prestadores",
+   "PEQUENOS PRESTADORES"
+  ],
+  [
+   "o que isso significa",
+   "O QUE ISSO SIGNIFICA?"
+  ],
+  [
+   "mei",
+   "MEI"
+  ],
+  [
+   "chamamento público",
+   "CHAMAMENTO PÚBLICO"
+  ],
+  [
+   "pão de cada dia",
+   "O PÃO DE CADA DIA"
+  ],
+  [
+   "grandes empresas",
+   "GRANDES EMPRESAS"
+  ],
+  [
+   "vêm de fora",
+   "QUE VÊM DE FORA"
+  ],
+  [
+   "nossa cidade",
+   "VEZ PARA QUEM É DAQUI"
+  ],
+  [
+   "prestar serviço",
+   "PRESTE SERVIÇO À PREFEITURA"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t7_mei.mp4",
+ "name": "S41T7",
+ "speed": 1.25
+}
