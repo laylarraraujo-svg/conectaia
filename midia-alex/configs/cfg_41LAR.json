@@ -1,0 +1,149 @@
+{
+ "name": "S41LAR",
+ "src": "s41_lar.mp4",
+ "words": "/tmp/claude-0/w/w41_lar.json",
+ "t0": 2.8,
+ "t1": 79.9,
+ "cx": 0.51,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "speed": 1.25,
+ "drop": [
+  [
+   3.3,
+   6.6
+  ],
+  [
+   67.5,
+   68.05
+  ]
+ ],
+ "fix": {
+  "Mojiguassu": "Mogi Guaçu",
+  "Mojiguassu,": "Mogi Guaçu,",
+  "KM": "km",
+  "atraso,": "atraso.",
+  "só,": "só."
+ },
+ "title": [
+  {
+   "lines": [
+    "FALTA DE REPASSE DA PREFEITURA"
+   ],
+   "size": 42,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  },
+  {
+   "lines": [
+    "LAR DE MARIA",
+    "FECHA AS PORTAS"
+   ],
+   "size": 80,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "CRIANÇAS PERDEM ATENDIMENTO"
+   ],
+   "size": 44,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "triste notícia",
+   "TRISTE NOTÍCIA"
+  ],
+  [
+   "lar de maria",
+   "LAR DE MARIA FECHOU"
+  ],
+  [
+   "25 km",
+   "A 25 KM DO CENTRO"
+  ],
+  [
+   "trabalho essencial",
+   "TRABALHO ESSENCIAL"
+  ],
+  [
+   "a carta",
+   "A CARTA CHEGOU HOJE"
+  ],
+  [
+   "dia 11",
+   "DIA 11: PORTAS FECHADAS"
+  ],
+  [
+   "cuidados das crianças",
+   "CUIDADO COM AS CRIANÇAS"
+  ],
+  [
+   "qual o motivo",
+   "QUAL O MOTIVO?"
+  ],
+  [
+   "falta de repasse",
+   "FALTA DE REPASSE"
+  ],
+  [
+   "outras entidades",
+   "OUTRAS ENTIDADES"
+  ],
+  [
+   "aviso prévio",
+   "AVISO PRÉVIO"
+  ],
+  [
+   "tantas dificuldades",
+   "CIDADE EM DIFICULDADE"
+  ],
+  [
+   "meses de atraso",
+   "3 A 4 MESES DE ATRASO"
+  ],
+  [
+   "repasses para instituições",
+   "REPASSES ATRASADOS"
+  ],
+  [
+   "crianças até os idosos",
+   "DAS CRIANÇAS AOS IDOSOS"
+  ],
+  [
+   "se perdeu",
+   "O PREFEITO SE PERDEU"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_lar_de_maria_especial.mp4"
+}
