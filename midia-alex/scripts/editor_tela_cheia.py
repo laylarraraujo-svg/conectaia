@@ -112,6 +112,7 @@ def to_out(t):
         if a <= t <= b + 1e-6: return (st + t - a) / SP
 caps = []; cur = []; pe = None
 for s, e, w in ws:
+    if not w.strip(): continue
     os_, oe = to_out(s), to_out(e)
     if cur and (len(cur) >= 3 or os_ - pe > 0.5 or cur[-1][2].endswith((".", "?", "!")) or (cur[-1][2].endswith(",") and len(cur) >= 2)): caps.append(cur); cur = []
     cur.append((os_, oe, w)); pe = oe
@@ -166,6 +167,8 @@ if __name__ == "__main__":
     vf2 = ";".join("[0:v]trim=%.3f:%.3f,setpts=PTS-STARTPTS[v%d]" % (a - off, b - off, i) for i, (a, b) in enumerate(segs)) + vf[vf.index(";[v0]"):] if len(segs) > 1 else None
     vf2 = ";".join("[0:v]trim=%.3f:%.3f,setpts=PTS-STARTPTS[v%d]" % (a - off, b - off, i) for i, (a, b) in enumerate(segs)) + ";" + "".join("[v%d]" % i for i in range(len(segs))) + "concat=n=%d:v=1:a=0,setpts=PTS/%.2f,fps=30,crop=%d:1080:%d:0,scale=1080:1920:flags=lanczos[o]" % (len(segs), SP, cw, x0)
     af2 = ";".join("[0:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.012[a%d]" % (a - off, b - off, b - a - 0.012, i) for i, (a, b) in enumerate(segs)) + ";" + "".join("[a%d]" % i for i in range(len(segs))) + "concat=n=%d:v=0:a=1,%s,loudnorm=I=-14:TP=-1.5:LRA=7,atempo=%.2f,apad=whole_dur=%.2f[o]" % (len(segs), AF, SP, TOT)
+    sel = "+".join("between(t,%.3f,%.3f)" % (a - off, b - off - 0.001) for a, b in segs)
+    vf2 = "[0:v]fps=30,select='%s',setpts=N/30/TB,setpts=PTS/%.2f,fps=30,crop=%d:1080:%d:0,scale=1080:1920:flags=lanczos[o]" % (sel, SP, cw, x0)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", vf2, "-map", "[o]", "-c:v", "libx264", "-crf", "16", WD + "v.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", af2, "-map", "[o]", "-ar", "48000", "-ac", "2", WD + "voice.wav"], check=True)
     aud = WD + "voice.wav"

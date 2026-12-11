@@ -1,0 +1,161 @@
+{
+ "name": "S41T9",
+ "src": "s41_09.mp4",
+ "words": "/tmp/claude-0/w/w41_09.json",
+ "t0": 44.9,
+ "t1": 249.3,
+ "cx": 0.45,
+ "border": [
+  11,
+  125,
+  59
+ ],
+ "speed": 1.25,
+ "drop": [
+  [
+   108.2,
+   171.2
+  ],
+  [
+   174.3,
+   176.0
+  ],
+  [
+   214.5,
+   223.95
+  ],
+  [
+   234.1,
+   246.45
+  ]
+ ],
+ "fix": {
+  "2": "2:6,",
+  ".6,": "",
+  "4": "4:12,",
+  ".12,": "",
+  "incentivando": "incentivando-os",
+  "-os": "",
+  "provérbios,": "Provérbios,",
+  "Ressalta": "ressalta",
+  "Encoraja": "encoraja"
+ },
+ "title": [
+  {
+   "lines": [
+    "EXEMPLO AOS 11 ANOS"
+   ],
+   "size": 50,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "NUNCA PERCA",
+    "ESSA ESSÊNCIA"
+   ],
+   "size": 80,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "PARABÉNS, ABNER"
+   ],
+   "size": 50,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "livro de provérbios",
+   "PROVÉRBIOS 2:6"
+  ],
+  [
+   "verdadeira sabedoria",
+   "A VERDADEIRA SABEDORIA"
+  ],
+  [
+   "vêm diretamente de deus",
+   "VEM DE DEUS"
+  ],
+  [
+   "primeiro lugar",
+   "DEUS EM PRIMEIRO LUGAR"
+  ],
+  [
+   "nunca sonhou",
+   "LUGARES QUE VOCÊ NUNCA SONHOU"
+  ],
+  [
+   "timóteo",
+   "1 TIMÓTEO 4:12"
+  ],
+  [
+   "pouca idade",
+   "PELA POUCA IDADE"
+  ],
+  [
+   "exemplo de dedicação",
+   "EXEMPLO DE DEDICAÇÃO"
+  ],
+  [
+   "capítulo 22",
+   "PROVÉRBIOS 22:29"
+  ],
+  [
+   "excelência e capricho",
+   "EXCELÊNCIA E CAPRICHO"
+  ],
+  [
+   "destaque e honra",
+   "DESTAQUE E HONRA"
+  ],
+  [
+   "11 aninhos",
+   "11 ANINHOS"
+  ],
+  [
+   "rendido a deus",
+   "CORAÇÃO RENDIDO A DEUS"
+  ],
+  [
+   "nunca perca essa essência",
+   "NUNCA PERCA ESSA ESSÊNCIA"
+  ],
+  [
+   "muito mais altos",
+   "LUGARES MAIS ALTOS"
+  ],
+  [
+   "deus te abençoe",
+   "DEUS TE ABENÇOE"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t9_abner.mp4"
+}

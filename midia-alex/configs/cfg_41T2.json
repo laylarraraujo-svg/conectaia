@@ -1,0 +1,150 @@
+{
+ "name": "S41T2",
+ "src": "s41_36.mp4",
+ "words": "/tmp/claude-0/w/w41_36.json",
+ "t0": 380.0,
+ "t1": 506.0,
+ "cx": 0.56,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "speed": 1.25,
+ "drop": [
+  [
+   380.75,
+   384.5
+  ],
+  [
+   463.6,
+   464.9
+  ]
+ ],
+ "fix": {
+  "Mojiguassu": "Mogi Guaçu",
+  "Mojiguassu,": "Mogi Guaçu,",
+  "sem": "",
+  "pagar": "irregular",
+  "atrasada,": "irregular,",
+  "pague": "regularize"
+ },
+ "title": [
+  {
+   "lines": [
+    "DINHEIRO APROVADO E PARADO"
+   ],
+   "size": 46,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "ALAGAMENTOS",
+    "EM MOGI GUAÇU"
+   ],
+   "size": 80,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "PREFEITO RODRIGO NÃO RESOLVE"
+   ],
+   "size": 44,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "chuvas e tempestades",
+   "CHUVAS E TEMPESTADES"
+  ],
+  [
+   "dano gigantesco",
+   "DANO GIGANTESCO"
+  ],
+  [
+   "fevereiro de 2025",
+   "DESDE FEVEREIRO DE 2025"
+  ],
+  [
+   "cadê o recurso",
+   "CADÊ O RECURSO?"
+  ],
+  [
+   "pontos de alagamentos",
+   "PONTOS DE ALAGAMENTO"
+  ],
+  [
+   "perder os seus bens",
+   "PERDENDO TUDO"
+  ],
+  [
+   "água imunda",
+   "ÁGUA CONTAMINADA"
+  ],
+  [
+   "e nada",
+   "E NADA!"
+  ],
+  [
+   "recurso está aprovado",
+   "RECURSO APROVADO"
+  ],
+  [
+   "captação desse recurso",
+   "POR QUE NÃO CHEGA?"
+  ],
+  [
+   "certidão negativa",
+   "CND IRREGULAR DESDE AGOSTO"
+  ],
+  [
+   "emendas dos deputados",
+   "SEM EMENDAS"
+  ],
+  [
+   "empréstimo que nós aprovamos",
+   "EMPRÉSTIMO TRAVADO"
+  ],
+  [
+   "essa é a verdade",
+   "ESSA É A VERDADE"
+  ],
+  [
+   "blá, blá, blá",
+   "CHEGA DE BLÁ-BLÁ-BLÁ"
+  ],
+  [
+   "máquinas lá trabalhando",
+   "MÁQUINAS TRABALHANDO"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t2_alagamentos.mp4"
+}

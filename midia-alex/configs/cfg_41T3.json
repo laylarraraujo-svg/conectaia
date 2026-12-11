@@ -1,0 +1,163 @@
+{
+ "name": "S41T3",
+ "src": "s41_36.mp4",
+ "words": "/tmp/claude-0/w/w41_36.json",
+ "t0": 577.1,
+ "t1": 734.9,
+ "cx": 0.56,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "speed": 1.25,
+ "drop": [
+  [
+   579.7,
+   583.0
+  ],
+  [
+   585.6,
+   588.55
+  ],
+  [
+   598.0,
+   600.9
+  ],
+  [
+   628.6,
+   634.6
+  ],
+  [
+   668.3,
+   669.9
+  ],
+  [
+   671.6,
+   672.35
+  ]
+ ],
+ "fix": {
+  "Iguaçu": "Mogi Guaçu",
+  "Mojiguassu.": "Mogi Guaçu.",
+  "da": "da"
+ },
+ "title": [
+  {
+   "lines": [
+    "PREFEITO RODRIGO JOGA A CULPA"
+   ],
+   "size": 44,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "2027 VAI",
+    "SER PIOR"
+   ],
+   "size": 86,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  },
+  {
+   "lines": [
+    "QUEM ASSINA É ELE"
+   ],
+   "size": 50,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "grupo de whatsapp",
+   "GRUPO DE WHATSAPP"
+  ],
+  [
+   "está atrasado desse ano",
+   "CONTAS ATRASADAS"
+  ],
+  [
+   "para 2027",
+   "EMPURRADO PARA 2027"
+  ],
+  [
+   "jogar nas costas",
+   "JOGA NAS COSTAS"
+  ],
+  [
+   "gastaram demais",
+   "\"GASTARAM DEMAIS\""
+  ],
+  [
+   "perderam o controle",
+   "\"PERDERAM O CONTROLE\""
+  ],
+  [
+   "mete a caneta",
+   "QUEM ASSINA É ELE"
+  ],
+  [
+   "é ele. é ele",
+   "É ELE!"
+  ],
+  [
+   "não sabe fazer gestão",
+   "NÃO SABE FAZER GESTÃO"
+  ],
+  [
+   "solta a corda",
+   "SOLTA E APERTA A CORDA"
+  ],
+  [
+   "receita",
+   "RECEITA x DESPESAS"
+  ],
+  [
+   "está comprometido",
+   "CIDADE COMPROMETIDA"
+  ],
+  [
+   "incontrolável",
+   "INCONTROLÁVEL"
+  ],
+  [
+   "pior ano",
+   "O PIOR ANO DA GESTÃO"
+  ],
+  [
+   "podem se preparar",
+   "PREPAREM-SE"
+  ],
+  [
+   "vai ficar pior",
+   "VAI FICAR PIOR"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/sessao41_t3_joga_a_culpa.mp4"
+}
