@@ -97,7 +97,7 @@ ws = [w for w in json.load(open(CFG["words"])) if CFG["t0"] <= w[0] and w[1] <= 
 for a_, b_ in CFG.get("drop", []): ws = [w for w in ws if not (a_ <= w[0] < b_)]
 for w in ws:
     for o_, n_ in CFG.get("fix", {}).items():
-        if w[2] == o_: w[2] = n_
+        if w[2].strip() == o_: w[2] = (" " + n_) if n_ else ""
 segs = []
 for s, e, w in ws:
     a, b = s - 0.08, e + 0.20
@@ -132,7 +132,7 @@ def to_out_near(t):
         if t <= b: return (st + t - a) / SP
     return TALK
 if SPLIT:
-    SPLIT["_keys"] = [[to_out_near(k[0]), k[1]] for k in SPLIT["keys"]]
+    SPLIT["_keys"] = [[to_out_near(k[0]), k[1]] for k in SPLIT.get("keys", [])]
     SPLIT["_stamps"] = [[to_out_near(a), d, x] for a, d, x in SPLIT.get("stamps", [])]
 HLS.sort(key=lambda h: h[1])
 for i in range(len(HLS) - 1): HLS[i][2] = min(HLS[i][2], HLS[i + 1][1] - 0.05)
@@ -158,6 +158,16 @@ def stamp(txt, sz=110):
     d.rounded_rectangle([4, 4, w - 5, h - 5], 14, fill=(255, 255, 255, 235), outline=RED + (255,), width=9)
     d.text((w / 2, h / 2 + 2), txt, font=f, fill=RED, anchor="mm")
     return shadow(im.rotate(-6, expand=True, resample=Image.BICUBIC), 10, 8, 0.6)
+def vframe_ring():
+    PX, PY, PW, PH = SPLIT["box"]; r = 22; bw = 6
+    im = Image.new("RGBA", (PW + 2 * bw, PH + 2 * bw), (12, 20, 48, 255)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, PW + 2 * bw - 1, PH + 2 * bw - 1], r + bw, fill=(255, 255, 255, 255))
+    d.rounded_rectangle([bw, bw, PW + bw - 1, PH + bw - 1], r, fill=(0, 0, 0, 0))
+    return im
+def panel_video(base, raw_panel, t):
+    PX, PY, PW, PH = SPLIT["box"]
+    pv = ImageEnhance.Contrast(raw_panel).enhance(1.08); pv = ImageEnhance.Color(pv).enhance(0.92)
+    base.paste(pv, (PX, PY)); R = get("ring", vframe_ring); base.alpha_composite(R, (PX - 6, PY - 6))
 def panel(base, t):
     PX, PY, PW, PH = SPLIT["box"]
     img = get("img", lambda: Image.open(A + SPLIT["img"]).convert("RGB"))
@@ -176,8 +186,18 @@ def panel(base, t):
             paste(base, im, PX + PW // 2 - im.size[0] // 2, PY + PH // 2 - im.size[1] // 2)
 def frame(args):
     i, raw = args; t = i / FPS
-    base = cinema(Image.frombytes("RGB", (W, H), raw)).convert("RGBA")
-    if SPLIT: panel(base, t)
+    rawim = Image.frombytes("RGB", (W, H), raw)
+    base = cinema(rawim).convert("RGBA")
+    if SPLIT and SPLIT.get("broll"):
+        PX, PY, PW, PH = SPLIT["box"]; panel_video(base, rawim.crop((PX, PY, PX + PW, PY + PH)), t)
+        for t0, du, txt in SPLIT["_stamps"]:
+            p = t - t0
+            if 0 <= p <= du:
+                st = get(("s", txt), lambda: stamp(txt)); k = 1 + 0.9 * (1 - ease_out(clamp(p / 0.22))); a = clamp(p / 0.12) * (1 - clamp((p - du + 0.25) / 0.25))
+                im = st.resize((int(st.size[0] * k), int(st.size[1] * k)), Image.LANCZOS)
+                if a < 1: im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
+                paste(base, im, PX + PW // 2 - im.size[0] // 2, PY + PH // 2 - im.size[1] // 2)
+    elif SPLIT: panel(base, t)
     base.alpha_composite(logo(), (-14, -12))
     for txt, t0, t1 in HLS:
         pin = ease_out(clamp((t - t0) / 0.28)); pout = clamp((t - t1) / 0.22)
@@ -214,7 +234,18 @@ if __name__ == "__main__":
     af2 = ";".join("[0:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.012[a%d]" % (a - off, b - off, b - a - 0.012, i) for i, (a, b) in enumerate(segs)) + ";" + "".join("[a%d]" % i for i in range(len(segs))) + "concat=n=%d:v=0:a=1,%s,loudnorm=I=-14:TP=-1.5:LRA=7,atempo=%.2f,apad=whole_dur=%.2f[o]" % (len(segs), AF, SP, TOT)
     sel = "+".join("between(t,%.3f,%.3f)" % (a - off, b - off - 0.001) for a, b in segs)
     vf2 = "[0:v]fps=30,select='%s',setpts=N/30/TB,setpts=PTS/%.2f,fps=30,crop=%d:%d:%d:0,scale=1080:%d:flags=lanczos,pad=1080:1920:0:0:0x0C1430[o]" % (sel, SP, cw, SH, x0, TOPH)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", vf2, "-map", "[o]", "-c:v", "libx264", "-crf", "16", WD + "v.mp4"], check=True)
+    ins = ["-i", WD + "src.mp4"]
+    if SPLIT and SPLIT.get("broll"):
+        PX, PY, PW, PH = SPLIT["box"]; sh = SPLIT["broll"]; parts = []
+        for i, (ts, clip, cs) in enumerate(sh):
+            o0 = to_out_near(ts); o1 = to_out_near(sh[i + 1][0]) if i + 1 < len(sh) else TALK; du = o1 - o0
+            if du <= 0.05: continue
+            pf = WD + "br%02d.mp4" % i; parts.append(pf)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(cs), "-i", A + clip, "-t", "%.3f" % (du * SP + 0.5), "-an", "-vf", "setpts=PTS/%.2f,fps=30,scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,trim=duration=%.3f" % (SP, PW, PH, PW, PH, du), "-c:v", "libx264", "-crf", "16", "-preset", "fast", pf], check=True)
+        open(WD + "br.txt", "w").write("".join("file '%s'\n" % p for p in parts))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", WD + "br.txt", "-c", "copy", WD + "broll.mp4"], check=True)
+        ins += ["-i", WD + "broll.mp4"]; vf2 = vf2.replace("[o]", "[m]") + ";[1:v]setpts=PTS-STARTPTS[b];[m][b]overlay=%d:%d:eof_action=repeat[o]" % (PX, PY)
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", vf2, "-map", "[o]", "-c:v", "libx264", "-crf", "16", WD + "v.mp4"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", WD + "src.mp4", "-filter_complex", af2, "-map", "[o]", "-ar", "48000", "-ac", "2", WD + "voice.wav"], check=True)
     aud = WD + "voice.wav"
     if os.path.exists(A + "music.mp3"):
