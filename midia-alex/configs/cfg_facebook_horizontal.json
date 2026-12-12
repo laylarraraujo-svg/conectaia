@@ -1,0 +1,128 @@
+{
+ "name": "S44H",
+ "src": "s44.mp4",
+ "words": "/tmp/claude-0/w/w44.json",
+ "t0": 0.0,
+ "t1": 41.6,
+ "cx": 0.53,
+ "border": [
+  31,
+  72,
+  170
+ ],
+ "speed": 1.25,
+ "drop": [
+  [
+   30.4,
+   31.75
+  ]
+ ],
+ "fix": {},
+ "ypos": [
+  700,
+  430,
+  560,
+  985
+ ],
+ "title": [
+  {
+   "lines": [
+    "ATENÇÃO, AMIGOS DO FACEBOOK"
+   ],
+   "size": 44,
+   "bg": [
+    247,
+    209,
+    21
+   ],
+   "fg": [
+    7,
+    16,
+    46
+   ]
+  },
+  {
+   "lines": [
+    "PERFIL LOTADO:",
+    "5 MIL AMIGOS"
+   ],
+   "size": 70,
+   "bg": [
+    28,
+    59,
+    149
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "lines": [
+    "SIGA A PÁGINA E O INSTAGRAM"
+   ],
+   "size": 44,
+   "bg": [
+    11,
+    125,
+    59
+   ],
+   "fg": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "hl": [
+  [
+   "informação rapidinho",
+   "INFORMAÇÃO IMPORTANTE"
+  ],
+  [
+   "solicitação de amizade",
+   "PEDIDO DE AMIZADE"
+  ],
+  [
+   "limita 5 mil",
+   "LIMITE: 5 MIL AMIGOS"
+  ],
+  [
+   "já tenho 5 mil",
+   "JÁ TENHO 5 MIL"
+  ],
+  [
+   "alex tailândia 2",
+   "FACEBOOK: ALEX TAILÂNDIA 2"
+  ],
+  [
+   "clicar em seguir",
+   "CLIQUE EM SEGUIR"
+  ],
+  [
+   "instagram alex tailândia",
+   "INSTAGRAM: @ALEXTAILANDIA"
+  ],
+  [
+   "notícias da cidade",
+   "TODAS AS NOTÍCIAS DA CIDADE"
+  ],
+  [
+   "verdade e respeito",
+   "TRANSPARÊNCIA E VERDADE"
+  ],
+  [
+   "conto com você",
+   "CONTE COMIGO"
+  ]
+ ],
+ "out": "/tmp/claude-0/s/258309745248/scratchpad/alex_facebook_5mil_horizontal.mp4",
+ "landscape": true,
+ "lay": {
+  "tx": 395,
+  "hx": 1545,
+  "title_w": 700,
+  "hl_w": 640
+ }
+}

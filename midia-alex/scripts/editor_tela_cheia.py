@@ -34,7 +34,7 @@ def title_capa(blocks, gap=5):
     layers = []
     for bl in blocks:
         sz = bl["size"]
-        while sz > 30 and max(font(FB, sz).getlength(l) + 1.1 * sz for l in bl["lines"]) > 1000: sz -= 2
+        while sz > 30 and max(font(FB, sz).getlength(l) + 1.1 * sz for l in bl["lines"]) > LAY.get("title_w", 1000): sz -= 2
         f = font(FB, sz); lh = int(sz * 1.28); pad = int(sz * 0.55)
         w = int(max(f.getlength(l) for l in bl["lines"])) + pad * 2; h = lh * len(bl["lines"]) + int(sz * 0.3)
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.rounded_rectangle([0, 0, w - 1, h - 1], 8, fill=tuple(bl["bg"]) + (255,))
@@ -46,7 +46,7 @@ def title_capa(blocks, gap=5):
     return shadow(out, 8, 6, 0.55)
 def hl_card(text, size=52):
     f = font(ANTON, size)
-    while size > 34 and f.getlength(text) + 96 > 960: size -= 2; f = font(ANTON, size)
+    while size > 34 and f.getlength(text) + 96 > LAY.get("hl_w", 960): size -= 2; f = font(ANTON, size)
     lh = int(size * 1.2); wd = int(f.getlength(text)) + 96; hh = lh + 40
     card = Image.new("RGBA", (wd, hh), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
     d.rounded_rectangle([0, 0, wd - 1, hh - 1], 16, fill=(7, 16, 46, 232), outline=(255, 255, 255, 38), width=2)
@@ -85,13 +85,24 @@ def cinema(im):
     a += np.random.default_rng(int(a[::97, ::97].sum() * 1000) % 99999).normal(0, 0.010, a.shape).astype(np.float32)
     return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
 def endcard():
+    if LAND:
+        o = Image.new("RGBA", (W, H), (0, 0, 0, 255)); lg = Image.open(A + "logo_crop.png").convert("RGBA"); lg = lg.resize((640, int(lg.size[1] * 640 / lg.size[0])), Image.LANCZOS); o.alpha_composite(lg, ((W - 640) // 2, 250))
+        o = o.convert("RGB"); d = ImageDraw.Draw(o); f1 = font(FB, 62); f2 = font(FB, 46)
+        a, b = "Siga ", "@alextailandia"; tot = d.textlength(a, font=f1) + d.textlength(b, font=f1); x = W / 2 - tot / 2
+        d.text((x, 560), a, font=f1, fill=WHITE); d.text((x + d.textlength(a, font=f1), 560), b, font=f1, fill=YEL)
+        d.text((W / 2, 700), "CONTE COMIGO E EU CONTO COM VOCÊ", font=f2, fill=WHITE, anchor="mm")
+        return o
+    return endcard_v()
+def endcard_v():
     o = Image.new("RGBA", (W, H), (0, 0, 0, 255)); lg = Image.open(A + "logo_crop.png").convert("RGBA"); lg = lg.resize((700, int(lg.size[1] * 700 / lg.size[0])), Image.LANCZOS); o.alpha_composite(lg, ((W - 700) // 2, 760))
     o = o.convert("RGB"); d = ImageDraw.Draw(o); f1 = font(FB, 62); f2 = font(FB, 46)
     a, b = "Siga ", "@alextailandia"; tot = d.textlength(a, font=f1) + d.textlength(b, font=f1); x = W / 2 - tot / 2
     d.text((x, 1340), a, font=f1, fill=WHITE); d.text((x + d.textlength(a, font=f1), 1340), b, font=f1, fill=YEL)
     d.text((W / 2, 1460), "CONTE COMIGO E", font=f2, fill=WHITE, anchor="mm"); d.text((W / 2, 1522), "EU CONTO COM VOCÊ", font=f2, fill=WHITE, anchor="mm")
     return o
-CFG = json.load(open(sys.argv[1])); SPLIT = CFG.get("split"); SP = CFG.get("speed", 1.2); BORDER = tuple(CFG["border"])
+CFG = json.load(open(sys.argv[1])); SPLIT = CFG.get("split"); LAND = CFG.get("landscape", False); LAY = CFG.get("lay", {})
+if LAND: W, H = 1920, 1080
+SP = CFG.get("speed", 1.2); BORDER = tuple(CFG["border"])
 YC, YH, YT, YP = CFG.get("ypos", [1090, 1170, 1520, 1748])
 ws = [w for w in json.load(open(CFG["words"])) if CFG["t0"] <= w[0] and w[1] <= CFG["t1"]]
 for a_, b_ in CFG.get("drop", []): ws = [w for w in ws if not (a_ <= w[0] < b_)]
@@ -205,8 +216,8 @@ def frame(args):
         bx = get(("h", txt), lambda: hl_card(txt)); sc = (0.85 + 0.15 * ease_back(pin)) * (1 - 0.1 * pout); a = pin * (1 - pout)
         im = bx.resize((max(1, int(bx.size[0] * sc)), max(1, int(bx.size[1] * sc))), Image.LANCZOS)
         if a < 1: im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
-        paste(base, im, (W - im.size[0]) // 2, YH + int((1 - pin) * 24))
-    T = get("t", lambda: title_capa(CFG["title"])); paste(base, T, (W - T.size[0]) // 2, YT - T.size[1] // 2)
+        paste(base, im, LAY.get("hx", W // 2) - im.size[0] // 2, YH + int((1 - pin) * 24))
+    T = get("t", lambda: title_capa(CFG["title"])); paste(base, T, LAY.get("tx", W // 2) - T.size[0] // 2, YT - T.size[1] // 2)
     P = get("p", pill); paste(base, P, (W - P.size[0]) // 2, YP)
     for ch in caps:
         if ch[0][0] - 0.02 <= t <= ch[-1][1] + 0.18:
@@ -234,6 +245,7 @@ if __name__ == "__main__":
     af2 = ";".join("[0:a]atrim=%.3f:%.3f,asetpts=PTS-STARTPTS,afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.012[a%d]" % (a - off, b - off, b - a - 0.012, i) for i, (a, b) in enumerate(segs)) + ";" + "".join("[a%d]" % i for i in range(len(segs))) + "concat=n=%d:v=0:a=1,%s,loudnorm=I=-14:TP=-1.5:LRA=7,atempo=%.2f,apad=whole_dur=%.2f[o]" % (len(segs), AF, SP, TOT)
     sel = "+".join("between(t,%.3f,%.3f)" % (a - off, b - off - 0.001) for a, b in segs)
     vf2 = "[0:v]fps=30,select='%s',setpts=N/30/TB,setpts=PTS/%.2f,fps=30,crop=%d:%d:%d:0,scale=1080:%d:flags=lanczos,pad=1080:1920:0:0:0x0C1430[o]" % (sel, SP, cw, SH, x0, TOPH)
+    if LAND: vf2 = "[0:v]fps=30,select='%s',setpts=N/30/TB,setpts=PTS/%.2f,fps=30,scale=1920:1080:flags=lanczos[o]" % (sel, SP)
     ins = ["-i", WD + "src.mp4"]
     if SPLIT and SPLIT.get("broll"):
         PX, PY, PW, PH = SPLIT["box"]; sh = SPLIT["broll"]; parts = []
@@ -260,7 +272,7 @@ if __name__ == "__main__":
             if len(b) < n: break
             yield (i, b); i += 1
     OUT = CFG["out"]
-    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-i", aud, "-vf", "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+    pr = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", "30", "-i", "-", "-i", aud, "-vf", "scale=1280:720" if LAND else "scale=720:1280", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for b in pool.imap(frame, jobs(), chunksize=4): pr.stdin.write(b)
     e = endcard(); eb = e.tobytes()
